@@ -36,7 +36,7 @@ This is a **design only**. No background agent was started; no paid agent access
 
 ## 3. Safeguards already in the repository
 
-- `main` protection rule: changes only through a pull request with **1 approving human review**, no bypass for anyone, including the owner. ⏳ Being enabled – GitHub asks the owner to confirm her password first (see REPORT.md, section 10).
+- Ruleset "Protect main": changes only through a pull request with **1 approving human review** and the green CI check `checks`; force pushes blocked; no bypass for anyone, including the owner (REPORT.md, section 10).
 - CI (`.github/workflows/ci.yml`) runs tests, type check, lint and build on every PR with `permissions: contents: read`.
 - `AGENTS.md` lists allowed commands, files and forbidden actions; the prompt repeats the important ones because Bolt and other agents do not always load it.
 

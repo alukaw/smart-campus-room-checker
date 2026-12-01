@@ -12,6 +12,7 @@
 | Board | GitHub Project "Smart Campus - Practice 13" (board view, Figure 8) |
 | Feature branch | [`fix/duration-feedback`](https://github.com/alukaw/smart-campus-room-checker/tree/fix/duration-feedback) – commit [`e68fe42`](https://github.com/alukaw/smart-campus-room-checker/commit/e68fe4292c991754423a18fb2e6e8abf576c43de) |
 | Pull request | [#3 Clearer feedback for durations over 120 minutes (#1)](https://github.com/alukaw/smart-campus-room-checker/pull/3) |
+| Report | `docs/practice13/` (this report in Markdown and Word, AI review log, agent plan, 30 screenshots) – added through [PR #4 Practice 13 report and evidence (docs only)](https://github.com/alukaw/smart-campus-room-checker/pull/4) |
 | Live demo | https://smart-campus-room-av-6yo1.bolt.host/#contract (published Practice 12 build; shows the **old** message until `main` is published again after the merge) |
 | AI tool | Claude Opus 5.5 (Anthropic), through Claude in Chrome and the Claude workspace – see section 13 |
 
@@ -30,7 +31,7 @@ The group (Alua – author, Saltanat – reviewer) used one shared repository. I
 | Member | Role | Contribution (links) |
 |---|---|---|
 | **Alua Kudaibergenova** (24B031856) | Repository owner, author of Issue #1 and PR #3, reviewer of the teammate's PR | baseline commits `cb81224`, `c6dd954`, `a0183b6`; Issues #1, #2; branch `fix/duration-feedback`, commit `e68fe42`; [PR #3](https://github.com/alukaw/smart-campus-room-checker/pull/3); AI review log; agent plan |
-| **Saltanat Kubiyeva** | Reviewer of PR #3 (Task 06), author of Issue #2 (regression test) | ⏳ review of PR #3 and her PR for Issue #2 – links added when done |
+| **Saltanat Kubiyeva** (GitHub `saltanatkubiyeva`) | Reviewer of PR #3 (Task 06), author of Issue #2 (regression test) | invited as collaborator (Figure 15b); ⏳ review of PR #3 and her PR for Issue #2 – links added when done |
 
 Roles rotate: I author PR #3 and Saltanat reviews it; Saltanat authors the Issue #2 PR and I review it. Her step-by-step instructions are in [`TEAMMATE-GUIDE-RU.md`](TEAMMATE-GUIDE-RU.md).
 
@@ -70,7 +71,7 @@ The three baseline commits went straight to `main`, before any branch existed �
 | | Issue #1 | Issue #2 |
 |---|---|---|
 | Title | Clear feedback when the duration is over 120 minutes | Regression test: a 121-minute request shows the too-long message |
-| Owner | Alua (assigned) | Saltanat (assigned when she accepts the repository invitation) |
+| Owner | Alua (assigned) | Saltanat – invited to the repository; assigned as soon as she accepts the invitation |
 | Labels | `enhancement`, `validation` | `tests` |
 | Current behaviour | `13:30 / 121` → `Invalid input: duration must be a whole number from 1 to 120 minutes.` – same as for `0` | the UI tests check `0` (T4) but not `121` |
 | Expected behaviour | `INVALID_DURATION` + `Invalid input: duration is longer than the 120-minute maximum. Choose 1 to 120 minutes.` | UI test + boundary test assert the exact new message |
@@ -243,19 +244,28 @@ Full plan: [`AGENT-TASK.md`](AGENT-TASK.md). Summary:
 
 ## 10. Task 09 – Resolve and merge safely
 
-Review decision checklist (state on 1 Dec 2026, 21:40):
+Review decision checklist (state on 1 Dec 2026, 21:55):
 
 | Gate | State |
 |---|---|
 | Issue is clear and linked to the PR | ✅ #1 linked (`Closes #1`) |
 | Diff is focused; no secrets or unrelated changes | ✅ 2 files, +23 / −5 |
-| Required tests pass and evidence is visible | ✅ CI #4 green, 80/80; screenshots in the PR |
+| Required tests pass and evidence is visible | ✅ CI #4 green, 80/80 (`checks` is now a required status check); screenshots in the PR |
 | Reviewer questions are answered | ⏳ no review yet |
 | Human reviewer approves before merge | ⏳ not yet |
 
-Branch protection for `main` (pull request + 1 approval, no bypass): ⏳ being enabled together with the collaborator invitation for Saltanat – GitHub first asks the owner to confirm her password.
+**Merge gate enforced by GitHub.** Ruleset **"Protect main"** (active, default branch): pull request required with **1 approving review**, required status check **`checks`** (CI), force pushes blocked, deletion restricted, **empty bypass list** – the owner cannot skip it either (Figure 15a). PR #3 therefore shows *Review required / Merging is blocked* while all checks are green (Figure 15c). Saltanat was invited as a collaborator so that she can be requested as reviewer (Figure 15b); the owner confirmed her GitHub password for these settings herself.
 
 **Decision now: NO MERGE.** PR #3 stays open until Saltanat's review is answered and approved. Next steps: answer her comments (and update the branch if needed), re-run CI, merge with *Squash and merge*, check that Issue #1 is closed, move it to *Done*, then Saltanat starts Issue #2 from the new `main`.
+
+![Ruleset](screenshots/01e-ruleset-protect-main.jpg)
+*Figure 15a. Ruleset "Protect main": active, target = default branch `main`, bypass list empty.*
+
+![Collaborator invitation](screenshots/01f-collaborator-invite.jpg)
+*Figure 15b. Saltanat Kubiyeva (`saltanatkubiyeva`) invited to the repository – pending until she accepts.*
+
+![Merge blocked](screenshots/06a-pr3-merge-blocked.jpg)
+*Figure 15c. PR #3: all checks passed, but merging is blocked until 1 approving review.*
 
 ---
 
@@ -266,6 +276,7 @@ Branch protection for `main` (pull request + 1 approval, no bypass): ⏳ being e
 | — (baseline) | `main` | `cb81224`, `c6dd954`, **`a0183b6`** | — | — | CI #1–#3 green, 80/80 | baseline |
 | #1 | `fix/duration-feedback` | `e68fe42` | #3 | Saltanat ⏳ | local 80/80 + CI #4 green; T5 fails on old code | ⏳ open – NO MERGE yet |
 | #2 | `test/duration-121` ⏳ | ⏳ | ⏳ | Alua ⏳ | ⏳ | ⏳ blocked by #1 |
+| — (report) | `docs/practice13-report` | docs-only commits | #4 | Saltanat ⏳ | no code changed | ⏳ open |
 
 Screenshots: issue tracking (Figures 5–8), PR conversation (Figures 12–14), tests (Figures 10–11). No result in this report was invented: every ⏳ row is a step that has not happened yet.
 
