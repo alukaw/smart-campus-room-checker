@@ -42,6 +42,13 @@ const A101_MESSAGES: Record<ContractReasonCode, string> = {
   AVAILABLE: 'Available: A101 is free from HH:MM to HH:MM.',
 };
 
+/**
+ * Issue #1: a whole-number duration above the limit (for example 121) keeps
+ * the INVALID_DURATION code but gets a message that names the actual problem.
+ */
+export const DURATION_TOO_LONG_MESSAGE =
+  'Invalid input: duration is longer than the 120-minute maximum. Choose 1 to 120 minutes.';
+
 export function parseStartTime(value: string): number | null {
   const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value);
   if (!match) return null;
@@ -50,7 +57,7 @@ export function parseStartTime(value: string): number | null {
 
 export type ContractInputError =
   | { code: 'INVALID_START' }
-  | { code: 'INVALID_DURATION' }
+  | { code: 'INVALID_DURATION'; tooLong?: true }
   | { code: 'ENDS_AFTER_DAY' }
   | { code: 'PAST_START'; start: number };
 
@@ -72,10 +79,12 @@ export function validateContractInput(
     durationStrTrimmed === '' ||
     Number.isNaN(duration) ||
     !Number.isInteger(duration) ||
-    duration <= 0 ||
-    duration > 120
+    duration <= 0
   ) {
     return { ok: false, error: { code: 'INVALID_DURATION' } };
+  }
+  if (duration > 120) {
+    return { ok: false, error: { code: 'INVALID_DURATION', tooLong: true } };
   }
   if (start + duration > A101_DAY_END) {
     return { ok: false, error: { code: 'ENDS_AFTER_DAY' } };
@@ -105,6 +114,13 @@ export function checkContract(
         available: false,
         reasonCode: 'PAST_START',
         message: A101_MESSAGES.PAST_START,
+      };
+    }
+    if (error.code === 'INVALID_DURATION' && error.tooLong) {
+      return {
+        available: false,
+        reasonCode: 'INVALID_DURATION',
+        message: DURATION_TOO_LONG_MESSAGE,
       };
     }
     return {

@@ -42,11 +42,13 @@ describe('Practice 12 contract', () => {
     expect(r.message).toBe('Invalid input: duration must be a whole number from 1 to 120 minutes.');
   });
 
-  it('T5 13:30/121 -> INVALID_DURATION', () => {
+  it('T5 13:30/121 -> INVALID_DURATION with the too-long message (Issue #1)', () => {
     const r = contract('13:30', '121');
     expect(r.available).toBe(false);
     expect(r.reasonCode).toBe('INVALID_DURATION');
-    expect(r.message).toBe('Invalid input: duration must be a whole number from 1 to 120 minutes.');
+    expect(r.message).toBe(
+      'Invalid input: duration is longer than the 120-minute maximum. Choose 1 to 120 minutes.'
+    );
   });
 
   it('T6 08:00/30 -> PAST_START', () => {
