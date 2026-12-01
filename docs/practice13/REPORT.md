@@ -212,7 +212,7 @@ Full log: [`AI-REVIEW.md`](AI-REVIEW.md). Claude Opus 5.5 reviewed the PR #3 dif
 | ID | Role | Finding | Severity | Status |
 |---|---|---|---|---|
 | AI-1 | Tests | No UI test for 121 (`ContractChecker.test.tsx` covers only 0) | Medium | Confirmed → Issue #2 |
-| AI-2 | Tests | `''`, `abc`, `1.5`, `-5` test checks only the code, not the message (`contract.test.ts:112-116`) | Low | Confirmed → added to Issue #2 boundary test |
+| AI-2 | Tests | `''`, `abc`, `1.5`, `-5` test checks only the code, not the message (`contract.test.ts:112-116`) | Low | Confirmed → covered by the boundary test suggested for Issue #2 |
 | AI-3 | Tests | Ordered-checks test does not cover the `tooLong` flag (`contract.test.ts:127-135`) | Low | Confirmed |
 | AI-4 | Maintainability | Limit 120 written in 5 places | Low | Confirmed, kept out of scope |
 | AI-5 | UX | Room finder and A101 checker use different wording for the same rule | Low | Confirmed, out of scope |
